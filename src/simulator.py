@@ -118,7 +118,7 @@ async def _handle_client(
     log.info("Client connected: %s", addr)
     seq = 0
     t0 = time.monotonic()
-    interval = 1.0 / rate_hz
+    interval = 1.0 / rate_hz if rate_hz > 0 else 0
 
     try:
         while True:
@@ -152,7 +152,11 @@ async def _handle_client(
             await writer.drain()
 
             seq += 1
-            await asyncio.sleep(interval)
+            
+            if interval > 0:
+                await asyncio.sleep(interval)
+            else:
+                await asyncio.sleep(0)  # Yield to the asyncio event loop
 
     except (
         ConnectionResetError,

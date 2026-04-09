@@ -108,6 +108,29 @@ Each line in `output.jsonl` is a self-contained JSON object:
 {"timestamp_utc":"2026-04-09T04:38:44.123456+00:00","mavlink_msg_id":33,"mavlink_msg_name":"GLOBAL_POSITION_INT","lat_deg":30.2672,"lon_deg":-97.7431,"alt_m":150.0,"speed_mps":22.0,"heading_deg":135.42,"nmea_sentence":"$GPRMC,043844.123,A,3016.03200,N,09744.58600,W,42.77,135.42,090426,,,A*5F","worker_pid":12345,"processing_time_us":87}
 ```
 
+## Profiling with VizTracer
+
+This project integrates cleanly with [VizTracer](https://github.com/gaogaotiantian/viztracer) for high-performance profiling across all spawned multiprocessing workers.
+
+To profile a sample run and visualize the multiprocessing execution footprint:
+
+```bash
+uv run viztracer main.py --messages 5000
+```
+This will automatically track process scheduling, lock wait times, and function boundaries. Output will save as a `result.json` file which you can open dynamically in any browser using:
+```bash
+uv run vizviewer result.json
+```
+
+> [!TIP]
+> **Benchmarking True Throughput**
+> If your profiling graph shows workers spending large amounts of time in `_winapi.WaitForMultipleObjects`, your Python workers are actually sitting totally idle waiting for the Simulator clock! 
+> 
+> To unleash the true max speed boundary of the pipeline and prevent worker starvation, set the TCP simulator delay to zero:
+> ```bash
+> uv run viztracer main.py --messages 10000 --rate 0 --workers 4
+> ```
+
 ## License
 
 MIT
