@@ -3,7 +3,7 @@ name = "python-multiprocessing-example"
 version = "0.1.0"
 description = "MAVLink XML → NMEA GPRMC multiprocessing pipeline with xsdata-generated dataclasses"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "pytest>=9.0.3",
     "pytest-asyncio>=1.3.0",
@@ -15,5 +15,3 @@ dependencies = [
     "xsdata[cli,lxml]>=26.2",
 ]
 
-[project.scripts]
-mavlink-pipeline = "main:main"

@@ -99,7 +99,10 @@ def _print_summary(output_path: str, elapsed: float, max_messages: int) -> None:
     avg_us = sum(processing_times) / len(processing_times)
     min_us = min(processing_times)
     max_us = max(processing_times)
-    throughput = total / elapsed if elapsed > 0 else 0
+    
+    # Calculate throughput based strictly on messages processed this run
+    # (since the output file itself holds historically appended records)
+    throughput = max_messages / elapsed if elapsed > 0 else 0
 
     first_rec = json.loads(lines[0])
     last_rec = json.loads(lines[-1])
